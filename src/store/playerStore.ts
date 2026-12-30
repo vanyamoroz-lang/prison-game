@@ -17,6 +17,8 @@ interface PlayerState {
   mouth: number;
   nose: number;
   hand: number;
+  /** Tattoo body-part ids that are inked on the character. */
+  tattoos: string[];
   message: string;
   location: 'camera' | 'yard' | 'zones' | 'bosses' | 'catala' | 'poker' | 'collection';
   isLoading: boolean;
@@ -25,6 +27,7 @@ interface PlayerState {
   setMouth: (n: number) => void;
   setNose: (n: number) => void;
   setHand: (n: number) => void;
+  setTattoos: (ids: string[]) => void;
   setMessage: (s: string) => void;
   setLocation: (l: PlayerState['location']) => void;
   /** Применяет к стору любой ответ сервера с данными игрока/баланса. */
@@ -82,6 +85,18 @@ const pickString = (sources: UnknownRecord[], keys: string[]): string | undefine
   return undefined;
 };
 
+const pickStringArray = (sources: UnknownRecord[], keys: string[]): string[] | undefined => {
+  for (const source of sources) {
+    for (const key of keys) {
+      const value = source[key];
+      if (Array.isArray(value)) {
+        return value.filter((item): item is string => typeof item === 'string' && item.length > 0);
+      }
+    }
+  }
+  return undefined;
+};
+
 export const usePlayer = create<PlayerState>((set, get) => ({
   // Начальные значения (фейк, пока грузится)
   name: 'Загрузка...',
@@ -99,6 +114,7 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   mouth: 0,
   nose: 0,
   hand: 0,
+  tattoos: [],
   message: 'введи базар',
   location: 'camera',
   isLoading: true,
@@ -107,6 +123,7 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   setMouth: (mouth) => set({ mouth }),
   setNose: (nose) => set({ nose }),
   setHand: (hand) => set({ hand }),
+  setTattoos: (tattoos) => set({ tattoos: [...new Set(tattoos)] }),
   setMessage: (message) => set({ message: message.slice(0, 60) }),
   setLocation: (location) => set({ location }),
 
@@ -152,6 +169,8 @@ export const usePlayer = create<PlayerState>((set, get) => ({
       mouth: pickNumber(sources, ['mouth', 'mouth_id']) ?? state.mouth,
       nose: pickNumber(sources, ['nose', 'nose_id']) ?? state.nose,
       hand: pickNumber(sources, ['hand', 'hand_id', 'handId']) ?? state.hand,
+      tattoos:
+        pickStringArray(sources, ['tattoos', 'tattoo_parts', 'tattooParts']) ?? state.tattoos,
     }));
   },
 

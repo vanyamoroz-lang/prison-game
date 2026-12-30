@@ -135,4 +135,5 @@ export const HAND_UI = {
   outfit: asset('assets/character/ui/outfit-icon.png'),
   standard: asset('assets/character/ui/hand-icon.png'),
   coin: asset('assets/character/ui/coin-icon.png'),
+  tattoo: asset('assets/character/ui/tatoo.png'),
 } as const;

@@ -1,0 +1,112 @@
+{
+  "parts": [
+    {
+      "id": "chest",
+      "label": "Грудь и трапеция",
+      "x": 594,
+      "y": 131,
+      "width": 221,
+      "height": 202,
+      "mapIndex": 1
+    },
+    {
+      "id": "abdomen",
+      "label": "Живот",
+      "x": 586,
+      "y": 229,
+      "width": 228,
+      "height": 200,
+      "mapIndex": 2
+    },
+    {
+      "id": "deltoid_r",
+      "label": "Правая дельта",
+      "x": 535,
+      "y": 141,
+      "width": 111,
+      "height": 88,
+      "mapIndex": 3
+    },
+    {
+      "id": "deltoid_l",
+      "label": "Левая дельта",
+      "x": 781,
+      "y": 180,
+      "width": 97,
+      "height": 116,
+      "mapIndex": 4
+    },
+    {
+      "id": "shoulder_r",
+      "label": "Правое плечо",
+      "x": 430,
+      "y": 166,
+      "width": 159,
+      "height": 104,
+      "mapIndex": 5
+    },
+    {
+      "id": "shoulder_l",
+      "label": "Левое плечо",
+      "x": 811,
+      "y": 265,
+      "width": 97,
+      "height": 153,
+      "mapIndex": 6
+    },
+    {
+      "id": "forearm_r",
+      "label": "Правое предплечье",
+      "x": 428,
+      "y": 243,
+      "width": 73,
+      "height": 167,
+      "mapIndex": 7
+    },
+    {
+      "id": "forearm_l",
+      "label": "Левое предплечье",
+      "x": 758,
+      "y": 381,
+      "width": 148,
+      "height": 84,
+      "mapIndex": 8
+    },
+    {
+      "id": "thigh_r",
+      "label": "Правое бедро",
+      "x": 441,
+      "y": 429,
+      "width": 145,
+      "height": 83,
+      "mapIndex": 9
+    },
+    {
+      "id": "thigh_l",
+      "label": "Левое бедро",
+      "x": 804,
+      "y": 426,
+      "width": 140,
+      "height": 76,
+      "mapIndex": 10
+    },
+    {
+      "id": "shin_r",
+      "label": "Правая голень",
+      "x": 456,
+      "y": 487,
+      "width": 161,
+      "height": 187,
+      "mapIndex": 11
+    },
+    {
+      "id": "shin_l",
+      "label": "Левая голень",
+      "x": 757,
+      "y": 480,
+      "width": 179,
+      "height": 197,
+      "mapIndex": 12
+    }
+  ]
+}

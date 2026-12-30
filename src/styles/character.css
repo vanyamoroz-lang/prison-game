@@ -31,6 +31,13 @@
   user-select: none;
 }
 
+.character-tattoo {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
 .character-hand {
   position: absolute;
   z-index: 3;

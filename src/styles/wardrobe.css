@@ -81,6 +81,24 @@
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 210, 74, 0.35);
 }
 
+.wardrobe-outfit.is-active {
+  border-color: #ffd24a;
+  box-shadow: 0 0 0 2px rgba(255, 210, 74, 0.35), 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.wardrobe-tattoo-trigger {
+  top: 88px;
+}
+
+.wardrobe-tattoo-trigger img {
+  object-fit: contain;
+  padding: 2px;
+}
+
+.wardrobe-tattoo-trigger.is-active {
+  border-color: #ffd24a;
+}
+
 .wardrobe-tooltip {
   position: absolute;
   top: 50%;
@@ -445,11 +463,213 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
+.wardrobe-badge--preview {
+  color: #3a2500;
+  background: #f1c84b;
+}
+
 .wardrobe-hint {
   margin: 10px 0 0;
   color: #a89778;
   font-size: 10px;
   line-height: 1.4;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tattoo menu                                                         */
+/* ------------------------------------------------------------------ */
+
+.tattoo-parts-layer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  width: 1376px;
+  height: 768px;
+  margin-left: -688px;
+  transform-origin: bottom center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tattoo-part-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+}
+
+.tattoo-part-hit:focus-visible {
+  outline: none;
+}
+
+.tattoo-part-mask {
+  position: absolute;
+  display: block;
+  opacity: 0.7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.85));
+  transition: opacity 120ms ease;
+}
+
+.tattoo-part-hit:hover .tattoo-part-mask,
+.tattoo-part-hit:focus-visible .tattoo-part-mask,
+.tattoo-part-hit.is-hovered .tattoo-part-mask,
+.tattoo-part-mask.is-hovered {
+  opacity: 1;
+}
+
+.tattoo-part-caption {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 5;
+  padding: 5px 10px;
+  color: #2b1a04;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #ffe8a8;
+  border: 1px solid #7a4300;
+  border-radius: 5px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.wardrobe-tattoo-menu {
+  margin-top: 14px;
+}
+
+.wardrobe-tattoo-part-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wardrobe-tattoo-part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 42px;
+  padding: 7px 8px;
+  color: #f0e4ca;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: left;
+  background: #2a251e;
+  border: 1px solid #5a3a1a;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.wardrobe-tattoo-part:hover,
+.wardrobe-tattoo-part.is-hovered {
+  background: #3a2f22;
+  border-color: #c89a3a;
+  transform: translateY(-1px);
+}
+
+.wardrobe-tattoo-part small {
+  color: #8fbd5a;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.wardrobe-tattoo-selected {
+  margin: 6px 0 8px;
+  color: #d6b56e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wardrobe-tattoo-card {
+  position: relative;
+  padding: 10px;
+  color: #2b1d10;
+  background: #f1e7d4;
+  border: 1px solid #9a7a3a;
+  border-radius: 10px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.wardrobe-tattoo-card.is-preview {
+  border-color: #d9a400;
+  box-shadow: 0 0 0 2px rgba(255, 210, 74, 0.28);
+}
+
+.wardrobe-tattoo-card.is-inked {
+  border-color: #4b8a20;
+}
+
+.wardrobe-tattoo-art {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  overflow: hidden;
+  background: #fffaf0;
+  border-radius: 7px;
+}
+
+.wardrobe-tattoo-art img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.wardrobe-tattoo-copy h3 {
+  margin: 8px 0 2px;
+  color: #33220f;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+.wardrobe-tattoo-copy p {
+  margin: 0;
+  color: #8b7355;
+  font-size: 10px;
+}
+
+.wardrobe-tattoo-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wardrobe-tattoo-actions .wardrobe-equip {
+  flex: 1;
+  margin-top: 0;
+}
+
+.wardrobe-tattoo-actions .wardrobe-equip:disabled {
+  cursor: default;
+  filter: grayscale(0.4);
+  opacity: 0.75;
+  box-shadow: none;
+  transform: none;
+}
+
+.wardrobe-tattoo-remove {
+  padding: 6px 9px;
+  color: #f1e7d4;
+  font-size: 10px;
+  font-weight: 700;
+  background: #5a2a20;
+  border: 1px solid #9a3a2a;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wardrobe-tattoo-remove:hover {
+  filter: brightness(1.15);
 }
 
 /* Compact and phone game frames */
@@ -499,5 +719,28 @@
 }
 
 .frame--phone .wardrobe-room-caption {
+  display: none;
+}
+
+/* Phone tattoo menu */
+.frame--phone .wardrobe-tattoo-trigger {
+  top: 74px;
+}
+
+.frame--phone .wardrobe-tattoo-part-list {
+  grid-template-columns: 1fr;
+}
+
+.frame--phone .wardrobe-tattoo-part {
+  min-height: 36px;
+  padding: 6px 8px;
+}
+
+.frame--phone .wardrobe-tattoo-art,
+.frame--phone .wardrobe-tattoo-art img {
+  height: 100px;
+}
+
+.frame--phone .tattoo-part-caption {
   display: none;
 }

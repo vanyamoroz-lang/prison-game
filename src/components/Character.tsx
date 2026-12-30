@@ -15,6 +15,7 @@ import {
   NOSE_STYLES,
 } from '../game/characterAssets';
 import type { HandKind } from '../game/characterAssets';
+import { TATTOO_PARTS } from '../game/tattooParts';
 import { useBlinker } from '../hooks/useBlinker';
 import { useCharacterLayout } from '../hooks/useCharacterLayout';
 import { useSpriteAnimation } from '../hooks/useSpriteAnimation';
@@ -28,6 +29,8 @@ const HIT_MASK_H = 192;
 type CharacterProps = {
   /** Used by the wardrobe: preview a hand without changing the store. */
   handOverride?: HandKind;
+  /** Used by the wardrobe: preview tattoos (committed or hovered) without the store. */
+  tattooOverride?: readonly string[];
   /** Fixed scale for the wardrobe preview (the whole stage is cropped by the host). */
   previewScale?: number;
   /** Enables the white hover outline and the click-to-open action. */
@@ -37,6 +40,7 @@ type CharacterProps = {
 
 export default function Character({
   handOverride,
+  tattooOverride,
   previewScale,
   interactive = false,
   onActivate,
@@ -45,6 +49,8 @@ export default function Character({
   const mouth = usePlayer((s) => s.mouth);
   const nose = usePlayer((s) => s.nose);
   const storedHand = usePlayer((s) => s.hand);
+  const storedTattoos = usePlayer((s) => s.tattoos);
+  const tattoos = tattooOverride ?? storedTattoos;
 
   const eyes = EYE_STYLES[face] ?? EYE_STYLES[0];
   const mouthStyle = MOUTH_STYLES[mouth] ?? MOUTH_STYLES[0];
@@ -181,6 +187,19 @@ export default function Character({
             alt=""
             draggable={false}
           />
+
+          {TATTOO_PARTS.filter((part) => tattoos.includes(part.id)).map((part) => (
+            <img
+              key={part.id}
+              className="character-tattoo"
+              src={part.src}
+              width={part.width}
+              height={part.height}
+              alt=""
+              draggable={false}
+              style={{ left: part.x, top: part.y }}
+            />
+          ))}
 
           <SpriteSheet
             className="character-hand"
